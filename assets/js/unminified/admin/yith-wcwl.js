@@ -93,7 +93,9 @@ jQuery( function ( $ ) {
 		on_sale_item_mail_type = $( '#woocommerce_yith_wcwl_on_sale_item_settings\\[email_type\\]' ),
 		ask_an_estimate_type = $( '[id^="type_"]' ),
 		add_to_wishlist_icon_types = $( '#yith_wcwl_add_to_wishlist_icon_type, #yith_wcwl_added_to_wishlist_icon_type' ),
-		show_add_to_wishlist_in_loop = $( '#yith_wcwl_show_on_loop' );
+		show_add_to_wishlist_in_loop = $( '#yith_wcwl_show_on_loop' ),
+		add_to_cart_style = $( '[name="yith_wcwl_add_to_cart_style"]' ),
+		add_to_cart_icon = $( '#yith_wcwl_add_to_cart_icon' );
 
 	loop_position.add( 'select#yith_wcwl_button_position' ).on( 'change', function () {
 		var t = $( this ),
@@ -130,8 +132,9 @@ jQuery( function ( $ ) {
 				if ( ! state.id ) {
 					return state.text;
 				}
+				var icon = yith_wcwl_admin.plugin_icons[ state.element.value.toLowerCase() ] || '';
 				return $(
-					'<span class="yith-wcwl-icon-option-container">' + yith_wcwl_admin.plugin_icons[ state.element.value.toLowerCase() ] + state.text + '</span>'
+					'<span class="yith-wcwl-icon-option-container">' + icon + state.text + '</span>'
 				);
 			};
 
@@ -162,6 +165,16 @@ jQuery( function ( $ ) {
 		'#yith_wcwl_ask_an_estimate_custom_icon'
 	], function () {
 		return 'custom' === ask_an_estimate_icon.val() && 'button_custom' === ask_an_estimate_style.filter( ':checked' ).val();
+	} );
+
+	add_to_cart_style.on( 'change', function () {
+		add_to_cart_icon.change();
+	} );
+
+	add_to_cart_icon.dependency( [
+		'#yith_wcwl_add_to_cart_custom_icon'
+	], function () {
+		return 'custom' === add_to_cart_icon.val() && 'button_custom' === add_to_cart_style.filter( ':checked' ).val();
 	} );
 
 	enable_share.dependency( [
