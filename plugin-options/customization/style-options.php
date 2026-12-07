@@ -355,7 +355,8 @@ $wishlist_page = array(
 		'type'      => 'yith-field',
 		'yith-type' => 'media',
 		'deps'      => array(
-			'id'    => 'yith_wcwl_add_to_cart_icon', // TODO: handle the double dependency for 'yith_wcwl_add_to_cart_icon' and 'yith_wcwl_add_to_cart_style'.
+			// TODO: plugin-fw supports a single dependency only; also hide this when 'yith_wcwl_add_to_cart_style' is not 'button_custom'.
+			'id'    => 'yith_wcwl_add_to_cart_icon',
 			'value' => 'custom',
 		),
 	),
