@@ -490,14 +490,16 @@ if ( ! class_exists( 'YITH_WCWL_Add_To_Wishlist_Button' ) ) {
 
 		/**
 		 * Get label for display
-		 * TODO: check if the behaviour is correct (maybe it just need to change the one for display only when on 'remove')
 		 *
 		 * @param string|null $template_kind The kind of template you want the label for
 		 *
 		 * @return  string
 		 */
 		public function get_label_for_display( $template_kind = null ) {
-			$template_kind = $this->get_template_kind();
+			if ( null === $template_kind ) {
+				$template_kind = $this->get_template_kind();
+			}
+
 			switch ( $template_kind ) {
 				case 'browse':
 					$label = $this->get_browse_label();
@@ -549,9 +551,19 @@ if ( ! class_exists( 'YITH_WCWL_Add_To_Wishlist_Button' ) ) {
 				'loop_position'    => self::get_option( 'loop_position' ),
 			);
 
-			// TODO: Add filter
+			$data = array_filter( $data );
 
-			return array_filter( $data );
+			/**
+			 * APPLY_FILTERS: yith_wcwl_add_to_wishlist_button_render_data
+			 *
+			 * Filter the data used to render the "Add to wishlist" button.
+			 *
+			 * @param array                            $data   Button render data.
+			 * @param YITH_WCWL_Add_To_Wishlist_Button $button Button object.
+			 *
+			 * @return array
+			 */
+			return apply_filters( 'yith_wcwl_add_to_wishlist_button_render_data', $data, $this );
 		}
 
 		/**
@@ -843,7 +855,7 @@ if ( ! class_exists( 'YITH_WCWL_Add_To_Wishlist_Button' ) ) {
 				$classes[] = 'yith-wcwl-add-to-wishlist--single';
 			}
 
-			if ( $this->get_is_single() && ! $this->get_icon() ) { // TODO: check when this happen (no-icon displayed)
+			if ( $this->get_is_single() && ! $this->get_icon_to_display() ) {
 				$classes[] = 'no-icon';
 			}
 
@@ -876,7 +888,7 @@ if ( ! class_exists( 'YITH_WCWL_Add_To_Wishlist_Button' ) ) {
 						),
 						'browse_label'          => array(
 							'name'    => 'yith_wcwl_browse_wishlist_text',
-							'default' => __( 'Remove from list', 'yith-woocommerce-wishlist' ),
+							'default' => __( 'Browse wishlist', 'yith-woocommerce-wishlist' ),
 						),
 						'already_in_label'      => array(
 							'name'    => 'yith_wcwl_already_in_wishlist_text',
@@ -903,8 +915,10 @@ if ( ! class_exists( 'YITH_WCWL_Add_To_Wishlist_Button' ) ) {
 
 				if ( ! $registered ) {
 					$asset_file = include YITH_WCWL_ASSETS . 'js/dist/components/add-to-wishlist/index.asset.php';
+					$suffix     = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+
 					wp_register_style( 'yith-wcwl-add-to-wishlist', YITH_WCWL_ASSETS_CSS_URL . 'frontend/add-to-wishlist.css', array(), YITH_WCWL_VERSION );
-					wp_register_script( 'yith-wcwl-add-to-wishlist', YITH_WCWL_ASSETS_JS_URL . 'dist/components/add-to-wishlist/index.js', $asset_file[ 'dependencies' ], $asset_file[ 'version' ], true ); // TODO: minify the script and enqueue the in .min.js when not in debug mode
+					wp_register_script( 'yith-wcwl-add-to-wishlist', YITH_WCWL_ASSETS_JS_URL . 'dist/components/add-to-wishlist/index' . $suffix . '.js', $asset_file[ 'dependencies' ], $asset_file[ 'version' ], true );
 
 					wp_localize_script(
 						'yith-wcwl-add-to-wishlist',

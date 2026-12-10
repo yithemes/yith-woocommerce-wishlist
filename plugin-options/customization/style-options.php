@@ -339,7 +339,13 @@ $wishlist_page = array(
 		'type'      => 'yith-field',
 		'yith-type' => 'select',
 		'class'     => 'icon-select',
-		'options'   => yith_wcwl_get_plugin_icons_options( 'add-to-cart' ),
+		'options'   => array_merge(
+			yith_wcwl_get_plugin_icons_options( 'add-to-cart' ),
+			array(
+				'none'   => __( 'None', 'yith-woocommerce-wishlist' ),
+				'custom' => __( 'Custom', 'yith-woocommerce-wishlist' ),
+			)
+		),
 		'deps'      => array(
 			'id'    => 'yith_wcwl_add_to_cart_style',
 			'value' => 'button_custom',
@@ -354,10 +360,9 @@ $wishlist_page = array(
 		'default'   => '',
 		'type'      => 'yith-field',
 		'yith-type' => 'media',
-		'deps'      => array(
-			'id'    => 'yith_wcwl_add_to_cart_icon', // TODO: handle the double dependency for 'yith_wcwl_add_to_cart_icon' and 'yith_wcwl_add_to_cart_style'.
-			'value' => 'custom',
-		),
+		// Visibility is handled in assets/js/unminified/admin/yith-wcwl.js:
+		// shown only when both the style is 'button_custom' and the icon is 'custom'.
+		'deps'      => array(),
 	),
 
 	'style_1_button_colors'                => array(

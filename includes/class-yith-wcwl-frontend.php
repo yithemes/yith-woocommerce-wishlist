@@ -1326,13 +1326,27 @@ if ( ! class_exists( 'YITH_WCWL_Frontend' ) ) {
 				)
 			);
 
-			// TODO: check if need to handle the dependencies.
-
 			$css_variables = array();
 
-			foreach ( $rules as $key => $value ) {
+			foreach ( $rules as $key => $rule ) {
+				// Skip rules whose dependencies are not met.
+				if ( ! empty( $rule['deps'] ) ) {
+					$dependencies_met = true;
+
+					foreach ( $rule['deps'] as $dependency_option => $dependency_value ) {
+						if ( get_option( $dependency_option ) !== $dependency_value ) {
+							$dependencies_met = false;
+							break;
+						}
+					}
+
+					if ( ! $dependencies_met ) {
+						continue;
+					}
+				}
+
 				$option_name = "yith_wcwl_$key";
-				$value       = $value['value'] ?? get_option( $option_name, $value['default'] ?? null );
+				$value       = $rule['value'] ?? get_option( $option_name, $rule['default'] ?? null );
 
 				if ( ! is_null( $value ) ) {
 					$variable_name = str_replace( '_', '-', $key );
