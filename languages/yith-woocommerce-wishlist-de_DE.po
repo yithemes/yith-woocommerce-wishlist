@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: YITH WooCommerce Wishlist\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yith-woocommerce-"
 "wishlist\n"
-"POT-Creation-Date: 2026-11-24T10:24:16+00:00\n"
+"POT-Creation-Date: 2026-12-10T13:01:50+00:00\n"
 "PO-Revision-Date: 2020-10-16 14:04+0200\n"
 "Last-Translator: \n"
 "Language-Team: Your Inspiration Themes <plugins@yithemes.com>\n"
@@ -214,40 +214,40 @@ msgid ""
 "preview of the new system on your site before you apply the changes!"
 msgstr ""
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:862
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:863
 #, fuzzy
 msgid "Select a wishlist"
 msgstr "Meine Wunschliste bei %s"
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:863
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:864
 #, fuzzy
 msgid "Move to another wishlist"
 msgstr "Artikel ist bereits auf der Wunschliste Text"
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:866
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:867
 #: includes/widgets/elementor/class-yith-wcwl-elementor-add-to-wishlist.php:118
 #: plugin-options/customization/labels-options.php:28
 #: plugin-options/customization/style-options.php:25
 msgid "Add to wishlist"
 msgstr ""
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:870
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:871
 #: plugin-options/customization/labels-options.php:36
 msgid "Product added!"
 msgstr "Artikel hinzugefügt!"
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:874
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:878
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:875
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:879
 #: plugin-options/customization/labels-options.php:44
 msgid "Remove from list"
 msgstr ""
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:882
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:883
 #: plugin-options/customization/labels-options.php:60
 msgid "The product is already in your wishlist!"
 msgstr ""
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:886
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:887
 #: includes/class-yith-wcwl-privacy.php:315
 #: includes/class-yith-wcwl-shortcode.php:262
 #: includes/class-yith-wcwl-wishlist.php:392
@@ -257,11 +257,11 @@ msgstr ""
 msgid "My wishlist"
 msgstr "Meine Wunschliste bei %s"
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:965
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:966
 msgid "{{product_name}} has been added to your {{wishlist_name}} list!"
 msgstr ""
 
-#: includes/class-yith-wcwl-add-to-wishlist-button.php:966
+#: includes/class-yith-wcwl-add-to-wishlist-button.php:967
 msgid "{{product_name}} has been removed from your {{wishlist_name}} list!"
 msgstr ""
 

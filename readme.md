@@ -151,9 +151,11 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 
 ## Changelog
 
-### 4.21.1 - Released on 24 November 2026 =
+### 4.22.0 - Released on 10 December 2026 =
 
-* Fix: prevent potential XSS through prettyPhoto popup links
+* New: support for WordPress 7.2
+* New: support for WooCommerce 11.4
+* Update: YITH plugin framework
 
 ## Support
 

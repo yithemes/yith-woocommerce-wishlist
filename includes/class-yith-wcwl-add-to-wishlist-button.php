@@ -594,6 +594,7 @@ if ( ! class_exists( 'YITH_WCWL_Add_To_Wishlist_Button' ) ) {
 				'show_count'                => false, // Always false in free version
 				'ajax_loading'              => $this->get_ajax_loading(),
 				'loop_position'             => self::get_option( 'loop_position' ),
+				'popup_marker'              => YITH_WCWL_Frontend()->get_popup_marker(),
 			);
 
 			/**
