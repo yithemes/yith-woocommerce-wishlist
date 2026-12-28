@@ -151,11 +151,11 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 
 ## Changelog
 
-### 4.22.0 - Released on 10 December 2026 =
+### 4.22.1 - Released on 28 December 2026 =
 
-* New: support for WordPress 7.2
-* New: support for WooCommerce 11.4
 * Update: YITH plugin framework
+* Fix: prevent shortcodes from being executed in wishlist title
+* Dev: validate fragment layouts to prevent Local File Inclusion
 
 ## Support
 

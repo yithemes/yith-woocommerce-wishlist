@@ -10,7 +10,7 @@
 
 jQuery( function ( $ ) {
 
-	/* === CUSTOM DEPENDENCIES HANDLER === */
+    /* === CUSTOM DEPENDENCIES HANDLER === */
 
 	$.fn.dependency = function ( deps, test, complete, args ) {
 		var t = $( this );
@@ -93,7 +93,8 @@ jQuery( function ( $ ) {
 		on_sale_item_mail_type = $( '#woocommerce_yith_wcwl_on_sale_item_settings\\[email_type\\]' ),
 		ask_an_estimate_type = $( '[id^="type_"]' ),
 		add_to_wishlist_icon_types = $( '#yith_wcwl_add_to_wishlist_icon_type, #yith_wcwl_added_to_wishlist_icon_type' ),
-		show_add_to_wishlist_in_loop = $( '#yith_wcwl_show_on_loop' );
+		show_add_to_wishlist_in_loop = $( '#yith_wcwl_show_on_loop' ),
+		multi_wishlist_disbaled_for_unath_user_deps = $( '#yith_wcwl_disable_wishlist_for_unauthenticated_users, #yith_wcwl_multi_wishlist_enable' );
 
 	loop_position.add( 'select#yith_wcwl_button_position' ).on( 'change', function () {
 		var t = $( this ),
@@ -140,10 +141,10 @@ jQuery( function ( $ ) {
 		} );
 	} );
 
-	disable_wishlist_for_unauth_users.dependency( [
+	multi_wishlist_disbaled_for_unath_user_deps.dependency( [
 		'#yith_wcwl_enable_multi_wishlist_for_unauthenticated_users',
 	], function () {
-		return isChecked( multi_wishlist_enable ) && 'no' === getRadioValue(disable_wishlist_for_unauth_users);
+		return isChecked( multi_wishlist_enable ) && 'no' === getRadioValue( disable_wishlist_for_unauth_users );
 	} );
 
 	modal_enable.dependency( [
@@ -293,7 +294,7 @@ jQuery( function ( $ ) {
 		[ '#yith_wcwl_ask_an_estimate_custom_icon' ],
 		function () {
 			const askAnEstimateButtonStyle = $( '#yith_wcwl_ask_an_estimate_style' ).val();
-			const iconType = $('#yith_wcwl_ask_an_estimate_icon_type').val();
+			const iconType = $( '#yith_wcwl_ask_an_estimate_icon_type' ).val();
 
 			return 'button_custom' === askAnEstimateButtonStyle && 'custom' === iconType;
 		}
@@ -303,7 +304,7 @@ jQuery( function ( $ ) {
 		[ '#yith_wcwl_ask_an_estimate_icon' ],
 		function () {
 			const askAnEstimateButtonStyle = $( '#yith_wcwl_ask_an_estimate_style' ).val();
-			const iconType = $('#yith_wcwl_ask_an_estimate_icon_type').val();
+			const iconType = $( '#yith_wcwl_ask_an_estimate_icon_type' ).val();
 
 			return 'button_custom' === askAnEstimateButtonStyle && 'default' === iconType;
 		}
@@ -354,6 +355,7 @@ jQuery( function ( $ ) {
 			'action': 'yith_wcwl_save_email_settings',
 			'params': $( this ).closest( 'form' ).serialize(),
 			'email_key': email_key,
+			'security': yith_wcwl_admin.nonces.save_email_settings,
 		};
 		$.ajax( {
 			type: 'POST',
@@ -368,11 +370,11 @@ jQuery( function ( $ ) {
 	} );
 
 	$( document ).on( 'change', '#yith-wcwl-email-status', function () {
-
 		const data = {
 			'action': 'yith_wcwl_save_mail_status',
 			'enabled': $( this ).val(),
 			'email_key': $( this ).closest( '.yith-plugin-fw-onoff-container ' ).data( 'email_key' ),
+			'security': yith_wcwl_admin.nonces.save_email_status,
 		};
 
 		$.ajax( {

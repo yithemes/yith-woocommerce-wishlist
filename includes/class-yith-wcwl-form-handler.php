@@ -185,7 +185,7 @@ if ( ! class_exists( 'YITH_WCWL_Form_Handler' ) ) {
 				return;
 			}
 
-			$wishlist_name = isset( $_POST['wishlist_name'] ) ? sanitize_text_field( wp_unslash( $_POST['wishlist_name'] ) ) : false;
+			$wishlist_name = isset( $_POST['wishlist_name'] ) ? strip_shortcodes( sanitize_text_field( wp_unslash( $_POST['wishlist_name'] ) ) ) : false;
 			$wishlist_id   = isset( $_POST['wishlist_id'] ) ? sanitize_text_field( wp_unslash( $_POST['wishlist_id'] ) ) : false;
 			$wishlist      = yith_wcwl_get_wishlist( $wishlist_id );
 

@@ -4,7 +4,7 @@ Contributors: yithemes
 Tags: woocommerce wishlist, yith woocommerce wishlist, yith wishlist, woocommerce add to wishlist, wishlist for woocommerce
 Requires at least: 7.0
 Tested up to: 7.2
-Stable tag: 4.22.0
+Stable tag: 4.22.1
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -117,6 +117,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 12. Label customization options
 
 == Changelog ==
+
+= 4.22.1 - Released on 28 December 2026 =
+
+* Update: YITH plugin framework
+* Fix: prevent shortcodes from being executed in wishlist title
+* Dev: validate fragment layouts to prevent Local File Inclusion
 
 = 4.22.0 - Released on 10 December 2026 =
 

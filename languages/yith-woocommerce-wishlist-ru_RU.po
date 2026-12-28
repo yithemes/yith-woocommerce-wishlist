@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: YITH WCWL\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yith-woocommerce-"
 "wishlist\n"
-"POT-Creation-Date: 2026-12-10T13:01:50+00:00\n"
+"POT-Creation-Date: 2026-12-28T12:44:23+00:00\n"
 "PO-Revision-Date: 2020-10-16 14:06+0200\n"
 "Last-Translator: Valentyn Zubenko <valentyn.zubenko@gmail.com>\n"
 "Language-Team: Your Inspiration Themes <support@yithemes.com>\n"
@@ -558,12 +558,12 @@ msgstr "Ошибка. Невозможно удалить продукт из и
 msgid "Invalid wishlist."
 msgstr ""
 
-#: includes/data-stores/class-yith-wcwl-wishlist-item-data-store.php:212
+#: includes/data-stores/class-yith-wcwl-wishlist-item-data-store.php:218
 msgid "Invalid wishlist item."
 msgstr ""
 
 #. translators: 1. Number of users.
-#: includes/functions-yith-wcwl.php:375
+#: includes/functions-yith-wcwl.php:379
 #, php-format
 msgid "%d user"
 msgid_plural "%d users"
@@ -571,23 +571,23 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: includes/functions-yith-wcwl.php:376
+#: includes/functions-yith-wcwl.php:380
 msgid "has this item in wishlist"
 msgid_plural "have this item in wishlist"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: includes/functions-yith-wcwl.php:378
+#: includes/functions-yith-wcwl.php:382
 msgid "You're the first"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:379
+#: includes/functions-yith-wcwl.php:383
 msgid "to add this item in wishlist"
 msgstr ""
 
 #. translators: 1. Count of users when many, or "another" when only one.
-#: includes/functions-yith-wcwl.php:383
+#: includes/functions-yith-wcwl.php:387
 #, php-format
 msgid "You and %s user"
 msgid_plural "You and %d users"
@@ -596,43 +596,43 @@ msgstr[1] ""
 msgstr[2] ""
 
 #. translators: 1. Count of users when many, or "another" when only one.
-#: includes/functions-yith-wcwl.php:383
+#: includes/functions-yith-wcwl.php:387
 msgid "another"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:384
+#: includes/functions-yith-wcwl.php:388
 msgid "have this item in wishlist"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:602
+#: includes/functions-yith-wcwl.php:606
 msgid "None"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:603
+#: includes/functions-yith-wcwl.php:607
 msgid "Custom"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:711
+#: includes/functions-yith-wcwl.php:715
 msgid "Shared"
 msgstr "Поделиться в:"
 
-#: includes/functions-yith-wcwl.php:712
+#: includes/functions-yith-wcwl.php:716
 msgid "Only people with the link can view it"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:716
+#: includes/functions-yith-wcwl.php:720
 msgid "Private"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:717
+#: includes/functions-yith-wcwl.php:721
 msgid "Only you can view it"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:721
+#: includes/functions-yith-wcwl.php:725
 msgid "Public"
 msgstr ""
 
-#: includes/functions-yith-wcwl.php:722
+#: includes/functions-yith-wcwl.php:726
 msgid "Anybody can view it"
 msgstr ""
 
@@ -1919,7 +1919,7 @@ msgstr ""
 msgid "Add all to cart"
 msgstr ""
 
-#: templates/wishlist-view-header.php:86
+#: templates/wishlist-view-header.php:92
 msgid "Edit title"
 msgstr ""
 

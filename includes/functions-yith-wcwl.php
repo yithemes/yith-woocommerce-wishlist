@@ -166,7 +166,7 @@ if ( ! function_exists( 'yith_wcwl_get_template' ) ) {
 			ob_start();
 		}
 
-		if (file_exists($located)) {
+		if ( file_exists( $located ) ) {
 			// include file located.
 			include $located;
 		}
@@ -188,7 +188,7 @@ if ( ! function_exists( 'yith_wcwl_get_view' ) ) {
 	 * @return string|void
 	 * @since 1.0.0
 	 */
-	function yith_wcwl_get_view( $path, $args = null, $return = false ) {
+	function yith_wcwl_get_view( $path, $args = null, $return = false ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.returnFound
 		$fullpath = strpos( $path, YITH_WCWL_VIEWS ) === 0 ? $path : YITH_WCWL_VIEWS . $path;
 		if ( $args && is_array( $args ) ) {
 			$atts = $args;
@@ -220,6 +220,10 @@ if ( ! function_exists( 'yith_wcwl_get_template_part' ) ) {
 	 * @return string|null
 	 */
 	function yith_wcwl_get_template_part( $template = '', $template_part = '', $template_layout = '', $var = array(), $return = false ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.varFound, Universal.NamingConventions.NoReservedKeywordParameterNames.returnFound
+		if ( ! is_string( $template_layout ) || ( '' !== $template_layout && ! preg_match( '/\A[a-zA-Z0-9_-]+\z/', $template_layout ) ) ) {
+			return false;
+		}
+
 		if ( ! empty( $template_part ) ) {
 			$template_part = '-' . $template_part;
 		}
@@ -599,8 +603,8 @@ if ( ! function_exists( 'yith_wcwl_get_plugin_icons' ) ) {
 		wc_deprecated_function( 'yith_wcwl_get_plugin_icons', '4.0.0' );
 		$icons = json_decode( file_get_contents( YITH_WCWL_DIR . 'assets/js/admin/yith-wcwl-icons.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 
-		$icons[ 'none' ]   = $none_label ?: __( 'None', 'yith-woocommerce-wishlist' );
-		$icons[ 'custom' ] = $custom_label ?: __( 'Custom', 'yith-woocommerce-wishlist' );
+		$icons['none']   = $none_label ?: __( 'None', 'yith-woocommerce-wishlist' ); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
+		$icons['custom'] = $custom_label ?: __( 'Custom', 'yith-woocommerce-wishlist' ); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found
 
 		/**
 		 * APPLY_FILTERS: yith_wcwl_plugin_icons
@@ -632,13 +636,13 @@ if ( ! function_exists( 'yith_wcwl_get_icons_list' ) ) {
 			$icons = include YITH_WCWL_DIR . '/plugin-options/icons-list.php';
 
 			foreach ( $icons as $icon => &$icon_details ) {
-				if ( empty( $icon_details[ 'svg' ] ) ) {
-					if ( ! empty( $icon_details[ 'path' ] ) && file_exists( $icon_details[ 'path' ] ) ) {
+				if ( empty( $icon_details['svg'] ) ) {
+					if ( ! empty( $icon_details['path'] ) && file_exists( $icon_details['path'] ) ) {
 						ob_start();
-						include $icon_details[ 'path' ];
-						$icon_details[ 'svg' ] = ob_get_clean();
+						include $icon_details['path'];
+						$icon_details['svg'] = ob_get_clean();
 					} else {
-						$icon_details[ 'svg' ] = yith_wcwl_get_icon( $icon );
+						$icon_details['svg'] = yith_wcwl_get_icon( $icon );
 					}
 				}
 			}
@@ -649,7 +653,7 @@ if ( ! function_exists( 'yith_wcwl_get_icons_list' ) ) {
 			$list = array_filter(
 				$icons,
 				function ( $icon ) use ( $context ) {
-					return is_array( $context ) ? array_intersect( $context, $icon[ 'tags' ] ) : in_array( $context, $icon[ 'tags' ], true );
+					return is_array( $context ) ? array_intersect( $context, $icon['tags'] ) : in_array( $context, $icon['tags'], true );
 				}
 			);
 		}
@@ -860,21 +864,21 @@ if ( ! function_exists( 'yith_wcwl_maybe_format_field_array' ) ) {
 		}
 
 		foreach ( $field_structure as $field ) {
-			if ( isset( $field[ 'active' ] ) && 'yes' !== $field[ 'active' ] ) {
+			if ( isset( $field['active'] ) && 'yes' !== $field['active'] ) {
 				continue;
 			}
 
-			if ( empty( $field[ 'label' ] ) ) {
+			if ( empty( $field['label'] ) ) {
 				continue;
 			}
 
 			// format type.
-			$field_id = sanitize_title_with_dashes( $field[ 'label' ] );
+			$field_id = sanitize_title_with_dashes( $field['label'] );
 
 			// format options, if needed.
-			if ( ! empty( $field[ 'options' ] ) ) {
+			if ( ! empty( $field['options'] ) ) {
 				$options     = array();
-				$raw_options = explode( '|', $field[ 'options' ] );
+				$raw_options = explode( '|', $field['options'] );
 
 				if ( ! empty( $raw_options ) ) {
 					foreach ( $raw_options as $raw_option ) {
@@ -883,28 +887,28 @@ if ( ! function_exists( 'yith_wcwl_maybe_format_field_array' ) ) {
 						}
 
 						list( $id, $value ) = explode( '::', $raw_option );
-						$options[ $id ] = $value;
+						$options[ $id ]     = $value;
 					}
 				}
 
-				$field[ 'options' ] = $options;
+				$field['options'] = $options;
 			}
 
 			// format class.
-			$field[ 'class' ] = array( 'form-row-' . $field[ 'position' ] );
+			$field['class'] = array( 'form-row-' . $field['position'] );
 
 			// format requires.
-			$field[ 'required' ] = isset( $field[ 'required' ] ) && 'yes' === $field[ 'required' ];
+			$field['required'] = isset( $field['required'] ) && 'yes' === $field['required'];
 
 			// set custom attributes when field is required.
-			if ( $field[ 'required' ] ) {
-				$field[ 'custom_attributes' ] = array(
+			if ( $field['required'] ) {
+				$field['custom_attributes'] = array(
 					'required' => 'required',
 				);
 			}
 
 			// if type requires options, but no options was defined, skip field printing.
-			if ( in_array( $field[ 'type' ], array( 'select', 'radio' ), true ) && empty( $field[ 'options' ] ) ) {
+			if ( in_array( $field['type'], array( 'select', 'radio' ), true ) && empty( $field['options'] ) ) {
 				continue;
 			}
 

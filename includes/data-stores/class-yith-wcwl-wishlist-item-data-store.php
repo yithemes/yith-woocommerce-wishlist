@@ -2,16 +2,11 @@
 /**
  * Wishlist data store
  *
- * @package YITH\Wishlist\Classes\DataStores
+ * @package YITH\Wishlist\Classes
  * @author  YITH <plugins@yithemes.com>
- * @version 3.0.0
  */
 
-if ( ! defined( 'YITH_WCWL' ) ) {
-	exit;
-} // Exit if accessed directly
-
-// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+defined( 'YITH_WCWL' ) || exit; // Exit if accessed directly.
 
 if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 	/**
@@ -21,12 +16,18 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 	 */
 	class YITH_WCWL_Wishlist_Item_Data_Store extends WC_Data_Store_WP {
 
+		/**
+		 * Meta type
+		 *
+		 * @var string
+		 */
 		protected $meta_type = 'yith_wcwl_item';
 
 		/**
 		 * Create a new wishlist item in the database.
 		 *
 		 * @param \YITH_WCWL_Wishlist_Item $item Wishlist item object.
+		 *
 		 * @since 3.0.0
 		 */
 		public function create( &$item ) {
@@ -45,6 +46,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 				$item->set_id( $item_id );
 
 				$this->update( $item );
+
 				return;
 			}
 
@@ -135,6 +137,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 
 			if ( $user_id ) {
 				$columns['user_id'] = '%d';
+
 				/**
 				 * APPLY_FILTERS: yith_wcwl_adding_to_wishlist_user_id
 				 *
@@ -151,6 +154,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 
 			if ( $date_added ) {
 				$columns['dateadded'] = 'FROM_UNIXTIME( %d )';
+
 				/**
 				 * APPLY_FILTERS: yith_wcwl_adding_to_wishlist_date_added
 				 *
@@ -167,7 +171,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			$query_values  = implode( ', ', array_values( $columns ) );
 			$query         = "INSERT INTO {$wpdb->yith_wcwl_items} ( {$query_columns} ) VALUES ( {$query_values} ) ";
 
-			$res = $wpdb->query( $wpdb->prepare( $query, $values ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$res = $wpdb->query( $wpdb->prepare( $query, $values ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 
 			if ( $res ) {
 				$item->set_id( $wpdb->insert_id );
@@ -193,6 +197,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 		 * @param WC_Order_Item_Product $item Product order item object.
 		 *
 		 * @throws Exception When wishlist item is not found.
+		 *
 		 * @since 3.0.0
 		 */
 		public function read( &$item ) {
@@ -204,7 +209,8 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			$data = wp_cache_get( 'item-' . $item->get_id(), 'wishlist-items' );
 
 			if ( false === $data ) {
-				$data = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->yith_wcwl_items} WHERE ID = %d LIMIT 1;", $item->get_id() ) );
+				$data = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->yith_wcwl_items} WHERE ID = %d LIMIT 1;", $item->get_id() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+
 				wp_cache_set( 'item-' . $item->get_id(), $data, 'wishlist-items' );
 			}
 
@@ -232,6 +238,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 		 * Update a wishlist item in the database.
 		 *
 		 * @param YITH_WCWL_Wishlist_Item $item Wishlist item object.
+		 *
 		 * @since 3.0.0
 		 */
 		public function update( &$item ) {
@@ -288,6 +295,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 		 * Remove a wishlist item from the database.
 		 *
 		 * @param \YITH_WCWL_Wishlist_Item $item Wishlist item object.
+		 *
 		 * @since 3.0.0
 		 */
 		public function delete( &$item ) {
@@ -308,7 +316,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			 */
 			do_action( 'yith_wcwl_before_delete_wishlist_item', $item->get_id() );
 
-			$wpdb->delete( $wpdb->yith_wcwl_items, array( 'ID' => $item->get_id() ) );
+			$wpdb->delete( $wpdb->yith_wcwl_items, array( 'ID' => $item->get_id() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 			/**
 			 * DO_ACTION: yith_wcwl_delete_wishlist_item
@@ -375,7 +383,8 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			}
 
 			$args = wp_parse_args( $args, $default );
-			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
+
+			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
 
 			$sql = "SELECT SQL_CALC_FOUND_ROWS i.*
                     FROM `{$wpdb->yith_wcwl_items}` AS i
@@ -406,53 +415,60 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			);
 
 			if ( ! empty( $user_id ) ) {
-				$sql        .= ' AND i.`user_id` = %d';
+				$sql       .= ' AND i.`user_id` = %d';
 				$sql_args[] = $user_id;
 			}
 
 			if ( ! empty( $session_id ) ) {
-				$sql        .= ' AND l.`session_id` = %s AND l.`expiration` > NOW()';
+				$sql       .= ' AND l.`session_id` = %s AND l.`expiration` > NOW()';
 				$sql_args[] = $session_id;
 			}
 
 			if ( ! empty( $product_id ) ) {
 				$product_id = yith_wcwl_object_id( $product_id, 'product', true, 'default' );
 
-				$sql        .= ' AND i.`prod_id` = %d';
+				$sql       .= ' AND i.`prod_id` = %d';
 				$sql_args[] = $product_id;
 			}
 
 			if ( ! empty( $wishlist_id ) && 'all' !== $wishlist_id ) {
-				$sql        .= ' AND i.`wishlist_id` = %d';
+				$sql       .= ' AND i.`wishlist_id` = %d';
 				$sql_args[] = $wishlist_id;
 			} elseif ( ( empty( $wishlist_id ) ) && empty( $wishlist_token ) && empty( $is_default ) ) {
 				$sql .= ' AND i.`wishlist_id` IS NULL';
 			}
 
 			if ( ! empty( $wishlist_token ) ) {
-				$sql        .= ' AND l.`wishlist_token` = %s';
+				$sql       .= ' AND l.`wishlist_token` = %s';
 				$sql_args[] = $wishlist_token;
 			}
 
 			if ( ! empty( $wishlist_visibility ) && 'all' !== $wishlist_visibility ) {
 				switch ( $wishlist_visibility ) {
 					case 'visible':
-						$sql        .= ' AND ( l.`wishlist_privacy` = %d OR l.`wishlist_privacy` = %d )';
+						$sql       .= ' AND ( l.`wishlist_privacy` = %d OR l.`wishlist_privacy` = %d )';
 						$sql_args[] = 0;
 						$sql_args[] = 1;
+
 						break;
+
 					case 'shared':
-						$sql        .= ' AND l.`wishlist_privacy` = %d';
+						$sql       .= ' AND l.`wishlist_privacy` = %d';
 						$sql_args[] = 1;
+
 						break;
+
 					case 'private':
-						$sql        .= ' AND l.`wishlist_privacy` = %d';
+						$sql       .= ' AND l.`wishlist_privacy` = %d';
 						$sql_args[] = 2;
+
 						break;
+
 					case 'public':
 					default:
-						$sql        .= ' AND l.`wishlist_privacy` = %d';
+						$sql       .= ' AND l.`wishlist_privacy` = %d';
 						$sql_args[] = 0;
+
 						break;
 				}
 			}
@@ -460,17 +476,17 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			if ( ! empty( $is_default ) ) {
 				YITH_WCWL_Wishlist_Factory::generate_default_wishlist();
 
-				$sql        .= ' AND l.`is_default` = %d';
+				$sql       .= ' AND l.`is_default` = %d';
 				$sql_args[] = $is_default;
 			}
 
 			if ( isset( $on_sale ) && false !== $on_sale ) {
-				$sql        .= ' AND i.`on_sale` = %d';
+				$sql       .= ' AND i.`on_sale` = %d';
 				$sql_args[] = $on_sale;
 			}
 
 			if ( ! empty( $id ) ) {
-				$sql        .= ' AND `i.ID` = %d';
+				$sql       .= ' AND `i.ID` = %d';
 				$sql_args[] = $id;
 			}
 
@@ -478,18 +494,18 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 
 			if ( ! empty( $orderby ) ) {
 				$order = ! empty( $order ) ? $order : 'DESC';
-				$sql   .= ' ORDER BY i.' . esc_sql( $orderby ) . ' ' . esc_sql( $order ) . ', i.position ASC';
+				$sql  .= ' ORDER BY i.' . esc_sql( $orderby ) . ' ' . esc_sql( $order ) . ', i.position ASC';
 			} else {
 				$sql .= ' ORDER BY i.position ASC, i.ID DESC';
 			}
 
 			if ( ! empty( $limit ) && isset( $offset ) ) {
-				$sql        .= ' LIMIT %d, %d';
+				$sql       .= ' LIMIT %d, %d';
 				$sql_args[] = $offset;
 				$sql_args[] = $limit;
 			}
 
-			$items = $wpdb->get_results( $wpdb->prepare( $sql, $sql_args ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$items = $wpdb->get_results( $wpdb->prepare( $sql, $sql_args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 
 			/**
 			 * This filter was added to allow developer remove hidden products using a foreach loop, instead of the query
@@ -553,6 +569,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 		 *                    'limit' => false,     // pagination param; number of items per page. 0 to get all items<br/>
 		 *                    'offset' => 0         // pagination param; offset for the current set. 0 to start from the first item<br/>
 		 *                    ].
+		 *
 		 * @return mixed Result set
 		 */
 		public function query_products( $args ) {
@@ -569,7 +586,8 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			);
 
 			$args = wp_parse_args( $args, $default );
-			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract
+
+			extract( $args ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
 
 			$sql = "SELECT
 		            DISTINCT i.prod_id AS id,
@@ -577,51 +595,51 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 		            i2.wishlist_count AS wishlist_count
 		            FROM {$wpdb->yith_wcwl_items} AS i
 		            INNER JOIN {$wpdb->posts} AS p ON p.ID = i.prod_id
-		            LEFT JOIN ( 
-		                SELECT 
-		                COUNT( DISTINCT ID ) AS wishlist_count, 
-                        prod_id 
-		                FROM {$wpdb->yith_wcwl_items} 
-		                GROUP BY prod_id 
+		            LEFT JOIN (
+		                SELECT
+		                COUNT( DISTINCT ID ) AS wishlist_count,
+                        prod_id
+		                FROM {$wpdb->yith_wcwl_items}
+		                GROUP BY prod_id
 	                ) AS i2 ON p.ID = i2.prod_id
 		            WHERE 1=1 AND p.post_status = %s";
 
 			$sql_args = array( 'publish' );
 
 			if ( ! empty( $product_id ) ) {
-				$sql        .= ' AND i.prod_id = %d';
+				$sql       .= ' AND i.prod_id = %d';
 				$sql_args[] = $product_id;
 			}
 
 			if ( ! empty( $search ) ) {
-				$sql        .= ' AND p.post_title LIKE %s';
+				$sql       .= ' AND p.post_title LIKE %s';
 				$sql_args[] = '%' . $search . '%';
 			}
 
 			if ( ! empty( $args['interval'] ) && is_array( $args['interval'] ) && ( isset( $args['interval']['start_date'] ) || isset( $args['interval']['end_date'] ) ) ) {
 				if ( ! empty( $args['interval']['start_date'] ) ) {
-					$sql        .= ' AND i.dateadded >= %s';
+					$sql       .= ' AND i.dateadded >= %s';
 					$sql_args[] = $args['interval']['start_date'];
 				}
 
 				if ( ! empty( $args['interval']['end_date'] ) ) {
-					$sql        .= ' AND i.dateadded <= %s';
+					$sql       .= ' AND i.dateadded <= %s';
 					$sql_args[] = $args['interval']['end_date'];
 				}
 			}
 
 			if ( ! empty( $orderby ) ) {
 				$order = ! empty( $order ) ? $order : 'DESC';
-				$sql   .= ' ORDER BY ' . esc_sql( $orderby ) . ' ' . esc_sql( $order );
+				$sql  .= ' ORDER BY ' . esc_sql( $orderby ) . ' ' . esc_sql( $order );
 			}
 
 			if ( ! empty( $limit ) && isset( $offset ) ) {
-				$sql        .= ' LIMIT %d, %d';
+				$sql       .= ' LIMIT %d, %d';
 				$sql_args[] = $offset;
 				$sql_args[] = $limit;
 			}
 
-			$items = $wpdb->get_results( $wpdb->prepare( $sql, $sql_args ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$items = $wpdb->get_results( $wpdb->prepare( $sql, $sql_args ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 
 			return $items;
 		}
@@ -669,21 +687,21 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 				}
 			}
 
-			$query = "SELECT 
-       				      COUNT( DISTINCT( v.`u_id` ) ) 
-					  FROM ( 
-					      SELECT 
-					          ( CASE WHEN l.`user_id` IS NULL THEN l.`session_id` ELSE l.`user_id` END) AS u_id, 
-					          l.`ID` as wishlist_id 
-					      FROM {$wpdb->yith_wcwl_wishlists} AS l 
+			$query = "SELECT
+       				      COUNT( DISTINCT( v.`u_id` ) )
+					  FROM (
+					      SELECT
+					          ( CASE WHEN l.`user_id` IS NULL THEN l.`session_id` ELSE l.`user_id` END) AS u_id,
+					          l.`ID` as wishlist_id
+					      FROM {$wpdb->yith_wcwl_wishlists} AS l
 					      WHERE ( l.`expiration` > NOW() OR l.`expiration` IS NULL ) {$user_condition}
-				      ) as v 
-				      LEFT JOIN {$wpdb->yith_wcwl_items} AS i USING( wishlist_id ) 
+				      ) as v
+				      LEFT JOIN {$wpdb->yith_wcwl_items} AS i USING( wishlist_id )
 					  WHERE i.`prod_id` = %d";
 
 			$query_args[] = $product_id;
 
-			$res = $wpdb->get_var( $wpdb->prepare( $query, $query_args ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$res = $wpdb->get_var( $wpdb->prepare( $query, $query_args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 
 			return (int) $res;
 		}
@@ -719,7 +737,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			if ( $clear_caches ) {
 				$query = "SELECT ID FROM {$wpdb->yith_wcwl_items} {$query_where}";
 				$query = $conditions ? $wpdb->prepare( $query, $conditions_values ) : $query; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-				$ids   = $wpdb->get_col( $query ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				$ids   = $wpdb->get_col( $query ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 			}
 
 			// calculate set statement.
@@ -735,7 +753,7 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 			$query  = "UPDATE {$wpdb->yith_wcwl_items} SET {$query_columns} {$query_where}";
 			$values = $conditions ? array_merge( $column_values, $conditions_values ) : $column_values;
 
-			$wpdb->query( $wpdb->prepare( $query, $values ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->query( $wpdb->prepare( $query, $values ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 
 			// clear cache for updated items.
 			if ( $clear_caches && $ids ) {
@@ -772,12 +790,16 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 		 * Alter join section of the query, for ordering purpose
 		 *
 		 * @param string $join Join statement of the query.
+		 *
 		 * @return string
+		 *
 		 * @since 2.0.0
 		 */
 		public static function filter_join_for_wishlist_count( $join ) {
 			global $wpdb;
+
 			$join .= " LEFT JOIN ( SELECT COUNT(*) AS wishlist_count, prod_id FROM {$wpdb->yith_wcwl_items} GROUP BY prod_id ) AS i ON ID = i.prod_id";
+
 			return $join;
 		}
 
@@ -785,16 +807,25 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 		 * Alter orderby section of the query, for ordering purpose
 		 *
 		 * @param string $orderby Orderby statement of the query.
+		 *
 		 * @return string
+		 *
 		 * @since 2.0.0
 		 */
 		public static function filter_orderby_for_wishlist_count( $orderby ) {
-			$order   = isset( $_REQUEST['order'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['order'] ) ) : 'ASC'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$order = isset( $_REQUEST['order'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_REQUEST['order'] ) ) ) : 'ASC'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$order = in_array( $order, array( 'ASC', 'DESC' ), true ) ? $order : 'ASC';
+
 			$orderby = 'i.wishlist_count ' . $order;
 
 			return $orderby;
 		}
 
+		/**
+		 * Get database info
+		 *
+		 * @return array
+		 */
 		protected function get_db_info() {
 			global $wpdb;
 
@@ -805,5 +836,3 @@ if ( ! class_exists( 'YITH_WCWL_Wishlist_Item_Data_Store' ) ) {
 		}
 	}
 }
-
-// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching

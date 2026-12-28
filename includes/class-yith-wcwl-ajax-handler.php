@@ -283,7 +283,7 @@ if ( ! class_exists( 'YITH_WCWL_Ajax_Handler' ) ) {
 			}
 
 			$wishlist_id   = isset( $_POST['wishlist_id'] ) ? sanitize_text_field( wp_unslash( $_POST['wishlist_id'] ) ) : false;
-			$wishlist_name = isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : false;
+			$wishlist_name = isset( $_POST['title'] ) ? strip_shortcodes( sanitize_text_field( wp_unslash( $_POST['title'] ) ) ) : false;
 			$fragments     = isset( $_REQUEST['fragments'] ) ? wc_clean( $_REQUEST['fragments'] ) : false; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$wishlist      = $wishlist_id ? yith_wcwl_get_wishlist( $wishlist_id ) : false;
 
@@ -459,7 +459,18 @@ if ( ! class_exists( 'YITH_WCWL_Ajax_Handler' ) ) {
 				foreach ( $fragments as $id => $options ) {
 					$id      = sanitize_text_field( $id );
 					$options = $frontend->decode_fragment_options( $options );
-					$item    = isset( $options['item'] ) ? $options['item'] : false;
+
+					$allowed_layouts = array(
+						'traditional',
+						'modern',
+						'images',
+					);
+
+					if ( isset( $options['layout'] ) && ! in_array( $options['layout'], $allowed_layouts, true ) ) {
+						continue;
+					}
+
+					$item = isset( $options['item'] ) ? $options['item'] : false;
 
 					if ( ! $item ) {
 						continue;

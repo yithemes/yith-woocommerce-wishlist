@@ -54,6 +54,12 @@ do_action( 'yith_wcwl_before_wishlist_form', $wishlist );
 	do_action( 'yith_wcwl_before_wishlist_title', $wishlist );
 
 	if ( ! empty( $page_title ) ) :
+		$page_title = str_replace(
+			array( '[', ']' ),
+			array( '&#091;', '&#093;' ),
+			$page_title
+		);
+
 		?>
 		<div class="wishlist-title-container">
 			<div class="wishlist-title <?php echo ( $can_user_edit_title ) ? 'wishlist-title-with-form' : ''; ?>">
@@ -67,7 +73,7 @@ do_action( 'yith_wcwl_before_wishlist_form', $wishlist );
 				 *
 				 * @return string
 				 */
-				echo wp_kses_post( apply_filters( 'yith_wcwl_wishlist_title', '<h2>' . $page_title . '</h2>' ) );
+				echo wp_kses_post( apply_filters( 'yith_wcwl_wishlist_title', '<h2>' . esc_html( $page_title ) . '</h2>' ) );
 				?>
 				<?php if ( $can_user_edit_title ) : ?>
 					<a class="btn button show-title-form">
@@ -123,7 +129,7 @@ do_action( 'yith_wcwl_before_wishlist_form', $wishlist );
 				</div>
 			<?php endif; ?>
 		</div>
-	<?php
+		<?php
 	endif;
 
 	/**
